@@ -31,7 +31,7 @@ public class SetResetAreaCommand extends CommandBase {
         this.x2Arg = this.withRequiredArg("x2", "Second corner X", ArgTypes.INTEGER);
         this.y2Arg = this.withRequiredArg("y2", "Second corner Y", ArgTypes.INTEGER);
         this.z2Arg = this.withRequiredArg("z2", "Second corner Z", ArgTypes.INTEGER);
-        this.blockTypeIdArg = this.withOptionalArg("blockTypeId", "Fill every floor block with this one type instead of the default TNT Run mix", ArgTypes.STRING);
+        this.blockTypeIdArg = this.withOptionalArg("blockTypeId", "Fill every floor block with this one type instead of keeping the blocks as they currently are", ArgTypes.STRING);
     }
 
     @Override

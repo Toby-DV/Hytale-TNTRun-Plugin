@@ -11,20 +11,12 @@ import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Properties;
-import java.util.Random;
 
 // Remembers a snapshot of every block inside each map's arena-floor box, and
 // knows how to put that snapshot back on request. Bounds are saved to a small
 // text file on disk so they survive server restarts.
 public class ArenaBoundsRegistry {
-    // Used to build a classic TNT Run floor when /setResetArea isn't told to use
-    // one specific block: every existing floor block gets randomly replaced with
-    // one of these, so the floor looks like a mix of different "trap" blocks.
-    private static final String[] DEFAULT_BLOCK_TYPE_IDS = {
-        "Soil_Sand_White", "Soil_Sand", "Soil_Gravel", "Soil_Sand_Red", "Cloth_Block_Wool_Red"
-    };
     private static final String EMPTY_BLOCK_TYPE_ID = "Empty";
-    private static final Random RANDOM = new Random();
 
     private static ArenaBoundsRegistry single_instance = null;
     private HashMap<String, ArenaBounds> boundsByMapName;
@@ -64,14 +56,13 @@ public class ArenaBoundsRegistry {
         }
     }
 
-    // Looks at every block currently between corner1 and corner2 in `world`.
-    // Anywhere that already has a real block (not empty air), it decides what
-    // that position should be reset back to: `explicitBlockTypeId` if one was
-    // given, otherwise a random pick from DEFAULT_BLOCK_TYPE_IDS each time, so
-    // the floor ends up as a mix of different block types. Empty air positions
-    // are left as empty air, so the floor's actual shape is preserved. The
-    // result is remembered as the "reset" state for `mapName` and saved to disk.
-    // Runs on the world's own thread, since it needs to read live block data.
+    // Looks at every block currently between corner1 and corner2 in `world` and
+    // records it as the "reset" state for `mapName`: each real (non-air) block is
+    // remembered exactly as it is right now, so resets restore the floor's
+    // original block pattern. If `explicitBlockTypeId` is given, every real block
+    // is recorded as that one type instead. Empty air positions are left as
+    // empty air, so the floor's actual shape is preserved. The result is saved
+    // to disk. Runs on the world's own thread, since it reads live block data.
     public void setBounds(String mapName, Vector3i corner1, Vector3i corner2, World world, String explicitBlockTypeId) {
         world.execute(() -> {
             Vector3i min = new Vector3i(
@@ -98,7 +89,7 @@ public class ArenaBoundsRegistry {
                         } else if (explicitBlockTypeId != null) {
                             blockTypeIds[i] = explicitBlockTypeId;
                         } else {
-                            blockTypeIds[i] = DEFAULT_BLOCK_TYPE_IDS[RANDOM.nextInt(DEFAULT_BLOCK_TYPE_IDS.length)];
+                            blockTypeIds[i] = currentBlockType.getId();
                         }
                         i++;
                     }
