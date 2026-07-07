@@ -34,7 +34,7 @@ public class VanishCommand extends AbstractPlayerCommand {
 //        }
 
         playerRef.getHiddenPlayersManager().hidePlayer(component.getUuid());
-        player.sendMessage(Message.raw(player.getDisplayName() + " is now vanished!"));
+        playerRef.sendMessage(Message.raw(playerRef.getUsername() + " is now vanished!"));
         vanished = true;
     }
 }

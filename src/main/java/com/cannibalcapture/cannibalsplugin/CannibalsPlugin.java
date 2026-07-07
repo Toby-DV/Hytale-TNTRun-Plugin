@@ -24,16 +24,20 @@ public class CannibalsPlugin extends JavaPlugin {
 
     @Override
     protected void setup() {
+        ArenaBoundsRegistry.get().configure(this.getDataDirectory().resolve("arenaBounds.properties"));
+
         HotbarAbilityHandler hotbarAbilityHandler = new HotbarAbilityHandler();
         inboundFilter = PacketAdapters.registerInbound(hotbarAbilityHandler);
 
         this.getCommandRegistry().registerCommand(new ModdedCommand());
-        this.getCommandRegistry().registerCommand(new TestUICommand());
-        this.getCommandRegistry().registerCommand(new UnvanishCommand());
-        this.getCommandRegistry().registerCommand(new VanishCommand());
+//        this.getCommandRegistry().registerCommand(new TestUICommand());
+//        this.getCommandRegistry().registerCommand(new UnvanishCommand());
+//        this.getCommandRegistry().registerCommand(new VanishCommand());
         this.getCommandRegistry().registerCommand(new JoinWorldCommand());
         this.getCommandRegistry().registerCommand(new StartInstanceCommand());
-        this.getCommandRegistry().registerCommand(new Test2Command());
+//        this.getCommandRegistry().registerCommand(new Test2Command());
+        this.getCommandRegistry().registerCommand(new SetResetAreaCommand());
+        this.getCommandRegistry().registerCommand(new ResetInstanceCommand());
         this.getEventRegistry().registerGlobal(PlayerReadyEvent.class, ModdedEvent::onPlayerReady);
         this.getEventRegistry().registerGlobal(PlayerChatEvent.class, OnPlayerChatEvent::onPlayerChat);
     }

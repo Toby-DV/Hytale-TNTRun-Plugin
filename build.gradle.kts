@@ -25,12 +25,12 @@ dependencies {
 }
 
 tasks.register<Delete>(name="deleteMod") {
-    delete ("C:/Users/tobyd/PC/Desktop/DevelopmentServer/Server/mods/CannibalsPlugin-0.1.0.jar")
+    delete ("../hytale-servers/dev-server/Server/mods/CannibalsPlugin-0.1.0.jar")
 }
 
 tasks.register<Copy>("copyMod") {
     from ("build/libs/CannibalsPlugin-0.1.0.jar")
-    into ("C:/Users/tobyd/PC/Desktop/DevelopmentServer/Server/mods")
+    into ("../hytale-servers/dev-server/Server/mods")
 }
 tasks.named("build") {finalizedBy("deleteMod", "copyMod")}
 

@@ -33,3 +33,6 @@ build/
 
 ### Misc ###
 /run/
+
+### Licensed reference material - never commit ###
+hytale-shared-source/

@@ -24,6 +24,6 @@ public class UnvanishCommand extends AbstractPlayerCommand {
         UUIDComponent component = store.getComponent(ref, UUIDComponent.getComponentType());
 
         playerRef.getHiddenPlayersManager().showPlayer(component.getUuid());
-        player.sendMessage(Message.raw(player.getDisplayName() + " is now showing!"));
+        playerRef.sendMessage(Message.raw(playerRef.getUsername() + " is now showing!"));
     }
 }

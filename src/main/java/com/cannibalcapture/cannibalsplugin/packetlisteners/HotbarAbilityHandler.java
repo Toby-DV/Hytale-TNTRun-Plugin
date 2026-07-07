@@ -10,7 +10,6 @@ import com.hypixel.hytale.protocol.packets.inventory.SetActiveSlot;
 import com.hypixel.hytale.protocol.packets.inventory.UpdatePlayerInventory;
 import com.hypixel.hytale.server.core.command.system.CommandManager;
 import com.hypixel.hytale.server.core.entity.entities.Player;
-import com.hypixel.hytale.server.core.inventory.Inventory;
 import com.hypixel.hytale.server.core.io.adapter.PlayerPacketFilter;
 import com.hypixel.hytale.server.core.io.adapter.PlayerPacketWatcher;
 import com.hypixel.hytale.server.core.universe.PlayerRef;
@@ -53,10 +52,10 @@ public class HotbarAbilityHandler implements PlayerPacketFilter {
         world.execute(() -> {
             Player playerComponent = store.getComponent(entityRef, Player.getComponentType());
             // Update server-side state
-            playerComponent.getInventory().setActiveHotbarSlot((byte) originalSlot);
+            playerComponent.getInventory().setActiveHotbarSlot(entityRef, (byte) originalSlot, store);
             // Send packet to force client to the correct slot
             SetActiveSlot setActiveSlotPacket = new SetActiveSlot(
-                    Inventory.HOTBAR_SECTION_ID,  // -1 indicates the hotbar
+                    -1,  // -1 indicates the hotbar section
                     originalSlot                   // The slot index to select
             );
             playerRef.getPacketHandler().write(setActiveSlotPacket);

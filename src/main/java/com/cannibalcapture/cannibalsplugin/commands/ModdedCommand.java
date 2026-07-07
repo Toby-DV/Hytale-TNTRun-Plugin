@@ -25,7 +25,7 @@ public class ModdedCommand extends AbstractPlayerCommand {
         UUIDComponent component = store.getComponent(ref, UUIDComponent.getComponentType());
 
         playerRef.getHiddenPlayersManager().hidePlayer(component.getUuid());
-        player.sendMessage(Message.raw(player.getDisplayName() + " has been hidden!"));
+        playerRef.sendMessage(Message.raw(playerRef.getUsername() + " has been hidden!"));
     }
 }
 
